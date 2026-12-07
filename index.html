@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>John Dever Portfolio</title>
 <meta name="description" content="John Dever, Front-End E-Commerce Developer building custom review, email and loyalty experiences for global e-commerce brands.">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -31,10 +32,14 @@ a{color:inherit}
 .btn:hover{transform:translateY(-2px)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.js [data-reveal]{opacity:0;transform:translateY(28px) scale(.985);filter:blur(12px) saturate(1.4);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1),filter 1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none;filter:none}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#7d97ff,#b45cff,#ffc23d);z-index:50;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <a class="btn sr" href="#main" style="position:absolute" onfocus="this.classList.remove('sr')">Skip to content</a>
 
 <style>
@@ -67,6 +72,7 @@ a{color:inherit}
   <nav class="nav" id="nav" aria-label="Main">
    <ul>
     <li><a href="#about">About</a></li>
+    <li><a href="#impact">Impact</a></li>
     <li><a href="#services">What I do</a></li>
     <li><a href="#work">Work</a></li>
     <li><a href="#skills">Skills</a></li>
@@ -128,31 +134,58 @@ a{color:inherit}
 
 <style>
 .about .wrap{display:grid;gap:2.5rem}
-.facts{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem;margin-top:.5rem}
-.fact{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(.8rem,3vw,1.25rem)}
-.fact strong{display:block;font:700 clamp(1.3rem,1rem + 1.5vw,2.25rem)/1 Sora,sans-serif;color:var(--blue);margin-bottom:.4rem}
-.fact span{color:var(--soft);font-size:clamp(.8125rem,.75rem + .3vw,.9375rem);line-height:1.4;display:block}
+.role{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;color:var(--blue);margin:0 0 .75rem}
+.role::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
 .path{list-style:none;margin:1.5rem 0 0;padding:0;border-left:2px solid var(--line)}
 .path li{position:relative;padding:0 0 1.25rem 1.25rem}
 .path li::before{content:"";position:absolute;left:-7px;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
 .path b{display:block}
 .path small{color:var(--soft);font-size:.875rem}
 @media (min-width:860px){.about .wrap{grid-template-columns:1.1fr .9fr;gap:4rem}}
+/* Impact: a dark crystal panel with frosted tiles */
+.impact{position:relative;overflow:hidden;background:#0c0d12;color:#f2f3f7;isolation:isolate}
+.impact .prism{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;z-index:-1;will-change:transform}
+.p1{width:420px;height:420px;background:#2448e8;left:-120px;top:-80px}
+.p2{width:360px;height:360px;background:#ffc23d;right:-100px;top:30%;opacity:.35!important}
+.p3{width:380px;height:380px;background:#b45cff;left:35%;bottom:-180px;opacity:.4!important}
+.impact h2{color:#fff}
+.impact .lede{color:#b9bfcc}
+.stats{display:grid;gap:1rem;margin-top:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.stat{position:relative;overflow:hidden;border-radius:22px;padding:1.5rem 1.5rem 1.35rem;background:linear-gradient(160deg,#ffffff1f,#ffffff08 55%,#ffffff12);border:1px solid #ffffff2b;box-shadow:inset 0 1px 0 #ffffff40,0 24px 50px -28px #000;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.stat::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#ffffff38 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+.stat.in::after{animation:glint 1.4s .3s ease-out forwards}
+@keyframes glint{to{transform:translateX(120%)}}
+.stat.big,.stat.full{grid-column:1/-1}
+.num{display:flex;align-items:baseline;gap:.15rem;font:700 clamp(2.6rem,1.8rem + 3.4vw,4rem)/1 Sora,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,#fff,#c9d3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num .suf{font-size:.6em}
+.stat p{margin:.6rem 0 0;color:#c3c8d3;font-size:.975rem;max-width:42ch}
+.stat .k{display:block;font-size:.8125rem;font-weight:600;color:#ffc23d;margin-bottom:.75rem}
+.split{display:flex;height:10px;border-radius:99px;overflow:hidden;background:#ffffff14;margin-top:1rem}
+.split i{display:block;height:100%;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.split i:first-child{background:#7d97ff}.split i:last-child{background:#ffc23d}
+.legend{display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin-top:.6rem;font-size:.8125rem;color:#c3c8d3}
+.legend b{color:#fff;font-variant-numeric:tabular-nums}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.4rem;background:#7d97ff}
+.legend span+span::before{background:#ffc23d}
+.growth{display:grid;gap:1.25rem;align-items:end}
+.bars{display:flex;align-items:flex-end;gap:.6rem;height:120px}
+.bars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:.4rem;height:100%;font-size:.75rem;color:#c3c8d3}
+.bars .bar{display:block;width:100%;max-width:56px;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,#ffc23d,#ffc23d55);height:0;transition:height 1.4s cubic-bezier(.2,.8,.2,1)}
+.bars div:first-child .bar{background:linear-gradient(180deg,#7d97ff,#7d97ff44)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.duo .num{font-size:clamp(2.2rem,1.6rem + 2.4vw,3.2rem)}
+@media (min-width:760px){.growth{grid-template-columns:1.2fr 1fr}}
+@media (min-width:1100px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat.big{grid-column:span 2}}
 </style>
 <section class="band about" id="about" aria-labelledby="aboutTitle">
  <div class="wrap">
-  <div>
+  <div data-reveal>
    <h2 id="aboutTitle">About and impact</h2>
-   <p class="lede">I turn brand guidelines and Figma mockups into live storefront experiences that look exactly as intended, on every browser and every device.</p>
-   <p>At Yotpo I deliver custom review, email and loyalty experiences for e-commerce brands around the world, from single-store merchants to multi-region enterprise accounts. Between 2022 and 2026 I scaled my delivery output by more than five times while taking on progressively more complex, multi-store projects.</p>
-   <p>I work a high-volume ticket queue across global shifts, coordinating with designers, Customer Success Managers and clients in different time zones. Speed matters, but so does consistency: every widget and template I ship is checked against the brand, tested across devices and built with accessibility in mind.</p>
-   <div class="facts">
-    <div class="fact"><strong>5x+</strong><span>delivery output growth, 2022 to 2026</span></div>
-    <div class="fact"><strong>4+ yrs</strong><span>professional front-end development</span></div>
-    <div class="fact"><strong>Global</strong><span>brands served across regions and languages</span></div>
-   </div>
+   <p class="role">Customizations UGC Developer – Yotpo</p>
+   <p class="lede">Front-end developer delivering custom review, email and loyalty experiences for e-commerce brands worldwide.</p>
+   <p>1,800+ client projects completed since 2022, with output growing more than 5x while taking on more complex, higher-volume work. I turn brand guidelines and Figma mockups into live storefront experiences that look exactly as intended, on every browser and every device.</p>
   </div>
-  <div>
+  <div data-reveal>
    <h3>Path so far</h3>
    <ul class="path">
     <li><b>Customizations UGC Developer, Yotpo</b><small>Front-end e-commerce development · Oct 2021 to present</small></li>
@@ -160,6 +193,59 @@ a{color:inherit}
     <li><b>Administrative Aide I</b><small>Website content, security and IT support · Negros Oriental State University · 2019 to 2021</small></li>
     <li><b>BS Computer Science</b><small>Negros Oriental State University · 2019, with MSIT units earned</small></li>
    </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band impact" id="impact" aria-labelledby="impactTitle">
+ <span class="prism p1" data-drift="-0.12" aria-hidden="true"></span><span class="prism p2" data-drift="0.18" aria-hidden="true"></span><span class="prism p3" data-drift="-0.08" aria-hidden="true"></span>
+ <div class="wrap">
+  <h2 id="impactTitle" data-reveal>Impact in numbers</h2>
+  <p class="lede" data-reveal>2022 to 2026 at Yotpo, delivering for e-commerce brands worldwide.</p>
+  <div class="stats">
+   <article class="stat big growth" data-reveal>
+    <div>
+     <span class="k">Total delivered</span>
+     <div class="num"><span data-count="1825">1,825</span></div>
+     <p>customization projects delivered end to end, about <b style="color:#fff">365 a year</b>.</p>
+    </div>
+    <div>
+     <span class="k">Yearly output, 2022 → 2026</span>
+     <div class="bars" role="img" aria-label="Projects per year grew from 97 in 2022 to more than 540 in 2026">
+      <div><b style="color:#fff">97</b><span class="bar" data-h="18"></span>2022</div>
+      <div><b style="color:#fff"><span data-count="540">540</span>+</b><span class="bar" data-h="100"></span>2026</div>
+     </div>
+    </div>
+   </article>
+   <article class="stat" data-reveal>
+    <span class="k">Platform migrations</span>
+    <div class="num"><span data-count="350">350</span></div>
+    <p>client-store migrations, from legacy email editors and the V2 widget to V3.</p>
+    <div class="split" aria-hidden="true"><i data-w="53.7"></i><i data-w="46.3"></i></div>
+    <div class="legend"><span><b data-count="187">187</b> email template editor</span><span><b data-count="161">161</b> widget V2 → V3</span></div>
+   </article>
+   <article class="stat" data-reveal>
+    <span class="k">Live storefront edits</span>
+    <div class="num"><span data-count="830">830</span><span class="suf">+</span></div>
+    <p>edit requests turned around on live client storefronts.</p>
+   </article>
+   <article class="stat" data-reveal>
+    <span class="k">Multi-store</span>
+    <div class="num"><span data-count="120">120</span><span class="suf">+</span></div>
+    <p>multi-store customizations across regions and languages for global brands.</p>
+   </article>
+   <article class="stat" data-reveal>
+    <span class="k">Brand-true builds</span>
+    <div class="duo">
+     <div><div class="num"><span data-count="180">180</span><span class="suf">+</span></div><p>custom email designs</p></div>
+     <div><div class="num"><span data-count="120">120</span><span class="suf">+</span></div><p>on-site widget customizations</p></div>
+    </div>
+   </article>
+   <article class="stat full" data-reveal>
+    <span class="k">New in 2026: Loyalty and Referrals</span>
+    <div class="num"><span data-count="58">58</span></div>
+    <p>loyalty projects delivered in the first year after expanding into L&amp;R.</p>
+   </article>
   </div>
  </div>
 </section>
@@ -174,13 +260,13 @@ a{color:inherit}
 .card h3{margin-bottom:.5rem}
 .card p{color:var(--soft);margin:0;font-size:.975rem}
 @media (min-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1100px){.cards.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1100px){.cards.five{grid-template-columns:repeat(6,minmax(0,1fr))}.cards.five>.card{grid-column:span 2}.cards.five>.card:nth-child(n+4){grid-column:span 3}}
 </style>
 <section class="band alt" id="services" aria-labelledby="svcTitle">
  <div class="wrap">
-  <h2 id="svcTitle">What I do</h2>
-  <p class="lede">Four specialties, one standard: it ships matching the design and works everywhere.</p>
-  <div class="cards four" id="svcCards"></div>
+  <h2 id="svcTitle" data-reveal>What I do</h2>
+  <p class="lede" data-reveal>Five things I do every day, to one standard: it ships matching the design and works everywhere.</p>
+  <div class="cards five" id="svcCards"></div>
  </div>
 </section>
 
@@ -218,7 +304,7 @@ dialog#lb::backdrop{background:#0b0c10d9}
 </style>
 <section class="band" id="work" aria-labelledby="workTitle">
  <div class="wrap">
-  <h2 id="workTitle">Featured projects</h2>
+  <h2 id="workTitle" data-reveal>Featured projects</h2>
   <p class="lede">Twelve approved designs and live renders from client work at Yotpo, picked to show range across email, on-site widgets, landing pages and loyalty programs.</p>
   <div class="chips" role="group" aria-label="Filter projects by category" id="chips"></div>
   <div class="cards" id="projCards"></div>
@@ -234,13 +320,15 @@ dialog#lb::backdrop{background:#0b0c10d9}
 .group{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:1.5rem}
 .group h3{margin-bottom:1rem}
 .pill.k{background:color-mix(in srgb,var(--blue) 10%,var(--bg));border-color:color-mix(in srgb,var(--blue) 35%,var(--line))}
-@media (min-width:860px){.groups{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.skillset{margin-top:1.75rem;gap:.65rem}
+.skillset .pill{min-height:48px;padding:.6rem 1.15rem;font-size:1rem;background:var(--bg);box-shadow:0 6px 18px -12px #0004}
+.skillset .pill:nth-child(-n+4){background:color-mix(in srgb,var(--blue) 10%,var(--bg));border-color:color-mix(in srgb,var(--blue) 35%,var(--line))}
 </style>
 <section class="band alt" id="skills" aria-labelledby="skillTitle">
  <div class="wrap">
-  <h2 id="skillTitle">Tech stack and skills</h2>
-  <p class="lede">Highlighted tags are the tools I use every day.</p>
-  <div class="groups" id="skillGroups"></div>
+  <h2 id="skillTitle" data-reveal>Skills</h2>
+  <p class="lede" data-reveal>The core of what I bring to every project.</p>
+  <ul class="pills skillset" id="skillGroups" data-reveal></ul>
  </div>
 </section>
 
@@ -266,7 +354,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue);bo
 <section class="band contact" id="contact" aria-labelledby="ctTitle">
  <div class="wrap">
   <div>
-   <h2 id="ctTitle">Let's build something</h2>
+   <h2 id="ctTitle" data-reveal>Let's build something</h2>
    <p class="lede">Need a custom widget, a responsive email system or a migration done right? Send a note and I'll get back to you.</p>
    <div class="links">
     <a href="mailto:dever.rusiana14@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Email<small>dever.rusiana14@gmail.com</small></span></a>
@@ -302,19 +390,21 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 <script>
 {
 const ic={
- mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
- star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/>',
- swap:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
- globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>'
+ build:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2"/>',
+ test:'<rect x="2" y="4" width="14" height="10" rx="1.5"/><rect x="17" y="8" width="5" height="11" rx="1"/><path d="M6 18h6M9 14v4"/>',
+ team:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.8.3 5 2.6 5 5.8"/>',
+ queue:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ qa:'<path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/>'
 };
 const svc=[
- ['mail','Email development','Pixel-perfect, responsive HTML emails built to brand guidelines and Figma mockups, tested across major clients including Outlook, Gmail and Apple Mail.'],
- ['star','On-site UGC widgets','Custom review, Q&A, loyalty and referral widgets styled to blend seamlessly into each storefront, with careful attention to accessibility and conversion.'],
- ['swap','Platform migrations','Large-scale moves from legacy email template editors and widget V2 to V3 upgrades, preserving every custom style along the way.'],
- ['globe','Multi-store localization','Multi-store, multi-region and multi-language customizations that keep global brands consistent in every market they sell in.']
+ ['build','Build brand-true components','Design and build review request emails, on-site widgets, landing pages and visual galleries in HTML and CSS.'],
+ ['test','Test across every screen','Test front-end code across browsers and devices for compatibility, accessibility and performance.'],
+ ['team','Turn mockups into product','Work with designers, CSMs and global clients to turn brand guidelines and Figma mockups into polished, consistent components.'],
+ ['queue','Run a fast, steady queue','Manage a steady, fast-paced ticket queue across shifts with clear updates to clients and internal teams.'],
+ ['qa','Raise the quality bar','Run quality checks and help improve team workflows and standards.']
 ];
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
-document.getElementById('svcCards').innerHTML=svc.map(([i,t,d])=>`<article class="card"><div class="ico">${svg(ic[i])}</div><h3>${t}</h3><p>${d}</p></article>`).join('');
+document.getElementById('svcCards').innerHTML=svc.map(([i,t,d])=>`<article class="card" data-reveal><div class="ico">${svg(ic[i])}</div><h3>${t}</h3><p>${d}</p></article>`).join('');
 
 const cats={email:'Email',widget:'Widgets',lp:'Landing pages',lr:'Loyalty and referrals'};
 const proj=[
@@ -331,7 +421,7 @@ const proj=[
  {c:'lr',img:'./img/lr-equestrian.jpg',n:0,t:'Western-themed rewards club for an equestrian retailer',d:'The layout was rebuilt around a custom script logo, deep green and tan colours and bold outdoor photography. Shows a strong theme carried through every section.',s:['Loyalty','Custom CSS','Referrals']},
  {c:'lr',img:'./img/lr-rtl.jpg',n:0,t:'Hebrew right-to-left loyalty page for a skincare brand',d:'The whole program had to work in Hebrew, reading right to left: tiers, a product carousel and the referral form. A localization problem solved, not just a restyle.',s:['RTL','Localization','Loyalty']}
 ];
-document.getElementById('projCards').innerHTML=proj.map((p,i)=>`<article class="card proj" data-c="${p.c}"><button class="shotf${p.n?' narrow':''}" data-i="${i}" aria-label="View full design: ${p.t}"><img src="${p.img}" alt="${p.t}" loading="lazy" decoding="async"><span class="view" aria-hidden="true">View full design</span></button><div class="pb"><small style="color:var(--blue);font-weight:600">${cats[p.c]}</small><h3>${p.t}</h3><p style="margin:0;color:var(--soft)">${p.d}</p><ul class="pills" aria-label="Skills shown">${p.s.map(x=>`<li class="pill">${x}</li>`).join('')}</ul></div></article>`).join('');
+document.getElementById('projCards').innerHTML=proj.map((p,i)=>`<article class="card proj" data-reveal data-c="${p.c}"><button class="shotf${p.n?' narrow':''}" data-i="${i}" aria-label="View full design: ${p.t}"><img src="${p.img}" alt="${p.t}" loading="lazy" decoding="async"><span class="view" aria-hidden="true">View full design</span></button><div class="pb"><small style="color:var(--blue);font-weight:600">${cats[p.c]}</small><h3>${p.t}</h3><p style="margin:0;color:var(--soft)">${p.d}</p><ul class="pills" aria-label="Skills shown">${p.s.map(x=>`<li class="pill">${x}</li>`).join('')}</ul></div></article>`).join('');
 const chips=document.getElementById('chips');
 chips.innerHTML=[['all','All work'],...Object.entries(cats)].map(([k,v])=>`<button class="chip-f" data-f="${k}" aria-pressed="${k==='all'}">${v}</button>`).join('');
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip-f');if(!b)return;chips.querySelectorAll('.chip-f').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.proj').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.c===b.dataset.f))});
@@ -341,13 +431,25 @@ document.getElementById('lbClose').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('close',()=>{if(lastBtn)lastBtn.focus()});
 
-const skills=[
- ['Core front-end',[['HTML5',1],['CSS3',1],['Responsive web design',1],['HTML email development',1],['JavaScript'],['Angular'],['Bootstrap'],['Liquid']]],
- ['Platforms and tools',[['Shopify',1],['Magento',1],['Figma',1],['Salesforce ticket queues',1],['Git'],['REST APIs'],['MySQL']]],
- ['Quality and standards',[['Cross-browser testing',1],['Cross-device testing',1],['Web accessibility (WCAG)',1],['QA',1],['Workflow standardization'],['Client communication'],['Mentoring']]]
-];
-document.getElementById('skillGroups').innerHTML=skills.map(([g,l])=>`<div class="group"><h3>${g}</h3><ul class="pills">${l.map(([n,k])=>`<li class="pill${k?' k':''}">${n}</li>`).join('')}</ul></div>`).join('');
+const skills=['HTML','CSS','Responsive Design','Email Development','Cross-Browser Testing','Web Accessibility','QA','Shopify','Magento','Client Communication'];
+document.getElementById('skillGroups').innerHTML=skills.map(s=>`<li class="pill">${s}</li>`).join('');
 
+
+/* Crystal reveal, count-up numbers, prism drift and scroll progress */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const countUp=el=>{const to=+el.dataset.count;if(reduce){el.textContent=fmt(to);return}const t0=performance.now(),dur=2200;el.textContent='0';const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,4);el.textContent=fmt(to*e);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+const fill=el=>{el.querySelectorAll('[data-count]').forEach(countUp);el.querySelectorAll('[data-h]').forEach(b=>b.style.height=b.dataset.h+'%');el.querySelectorAll('[data-w]').forEach(b=>b.style.width=b.dataset.w+'%')};
+const groups=new Map();
+document.querySelectorAll('[data-reveal]').forEach(el=>{const p=el.parentElement,n=groups.get(p)||0;groups.set(p,n+1);el.style.setProperty('--d',(n%4)*0.09+'s')});
+const show=el=>{el.classList.add('in');fill(el);setTimeout(()=>{el.removeAttribute('data-reveal');el.style.removeProperty('--d')},1300)};
+if(reduce||!('IntersectionObserver' in window)){document.querySelectorAll('[data-reveal]').forEach(show)}
+else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){show(e.target);io.unobserve(e.target)}}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});document.querySelectorAll('[data-reveal]').forEach(el=>io.observe(el))}
+const bar=document.getElementById('progress'),prisms=[...document.querySelectorAll('[data-drift]')],imp=document.getElementById('impact');
+let ticking=false;
+const onScroll=()=>{ticking=false;const h=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${h>0?scrollY/h:0})`;if(!reduce&&imp){const r=imp.getBoundingClientRect();prisms.forEach(p=>p.style.transform=`translate3d(0,${(r.top-innerHeight/2)*p.dataset.drift}px,0)`)}};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+onScroll();
 const btn=document.getElementById('menuBtn'),nav=document.getElementById('nav'),mi=document.getElementById('mIcon');
 const setNav=o=>{nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu');mi.setAttribute('d',o?'M6 6l12 12M18 6 6 18':'M4 7h16M4 12h16M4 17h16')};
 btn.addEventListener('click',()=>setNav(!nav.classList.contains('open')));
