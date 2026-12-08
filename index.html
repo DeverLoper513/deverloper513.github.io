@@ -365,10 +365,10 @@ dialog#lb::backdrop{background:#0b0c10d9}
 <section class="band alt" id="live" aria-labelledby="liveTitle">
  <div class="wrap">
   <h2 id="liveTitle" data-reveal>Live client implementations</h2>
-  <p class="lede" data-reveal>Shopify review widgets and Loyalty &amp; Referrals modules I built that are running on client storefronts today, plus case studies of programs shown from their final approved builds.</p>
+  <p class="lede" data-reveal>Shopify review widgets and Loyalty &amp; Referrals modules I built that are running on client storefronts today.</p>
   <div class="chips" role="group" aria-label="Filter live implementations" id="lvChips" data-reveal></div>
   <div class="lv-grid" id="lvGrid"></div>
-  <p class="lv-note">Links checked December 2026. Live stores change over time; each case study shows my final approved build.</p>
+  <p class="lv-note">Links checked December 2026. Live stores can change over time.</p>
  </div>
 </section>
 
@@ -488,11 +488,7 @@ const LV=[
  {n:'D1 Milano',k:'wd',m:['wd'],img:'./img/widget-watch.jpg',u:'https://d1milano.com/',s:'d1milano.com',d:'Photo-forward V3 reviews widget with a customer-media carousel and matching Q&A, live across the watch catalogue.'},
  {n:'Zure Solaris',k:'wd',m:['wd'],img:'./img/widget-luxury.jpg',u:'https://zuresolaris.com/products/essential-serum',s:'zuresolaris.com',d:'V2 to V3 reviews widget migration, restyled with an editorial serif look for a luxury sun-care label.'},
  {n:'Mustela Belgium',k:'wd',m:['wd'],t:'#3f7fc1',u:'https://www.mustela.be/products/gel-lavant-doux',s:'mustela.be/products/gel-lavant-doux',d:'Localized product-page reviews and star ratings, part of a multi-country rollout across the brand\'s regional stores.'},
- {n:'Patagonia Australia',k:'wd',m:['wd'],t:'#1f3a5f',u:'https://www.patagonia.com.au/products/mens-yulex-regulator-lite-long-sleeved-top-88565-blk',s:'patagonia.com.au/products/…',d:'Product-page reviews widget and star ratings styled to sit naturally in Patagonia\'s storefront.'},
- {n:'Greg Grant Saddlery',k:'lr',m:['lr'],img:'./img/lr-equestrian.jpg',cs:1,d:'Western-themed rewards club with a custom script logo and a deep green and tan palette, carried through every section.'},
- {n:'Malin + Goetz',k:'wd',m:['wd'],img:'./img/lp-apothecary.jpg',cs:1,d:'Illustrated review landing page and brand-true review emails, delivered alongside the storefront reviews widget.'},
- {n:'BLACKROLL',k:'wd',m:['wd'],img:'./img/email-fitness.jpg',cs:1,d:'Photo-led review request email and matching landing page, built from the client\'s own design.'},
- {n:'Oner Active',k:'wd',m:['wd'],img:'./img/lp-activewear.jpg',cs:1,d:'Review landing page with a built-in "outfit inspo" cross-sell block, rolled out across the brand\'s stores.'}
+ {n:'Patagonia Australia',k:'wd',m:['wd'],t:'#1f3a5f',u:'https://www.patagonia.com.au/products/mens-yulex-regulator-lite-long-sleeved-top-88565-blk',s:'patagonia.com.au/products/…',d:'Product-page reviews widget and star ratings styled to sit naturally in Patagonia\'s storefront.'}
 ];
 const TAG={wd:'<li class="wd">Widget</li>',lr:'<li class="lr">L&amp;R Module</li>'};
 const lvPrev=c=>c.img?`<img src="${c.img}" alt="${c.n} ${c.k==='lr'?'loyalty and referrals':'reviews'} implementation" loading="lazy" decoding="async">`
@@ -510,7 +506,6 @@ lvChips.addEventListener('click',e=>{const b=e.target.closest('.chip-f');if(!b)r
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg');let lastBtn=null;
 document.getElementById('projCards').addEventListener('click',e=>{const b=e.target.closest('.shotf');if(!b)return;const p=proj[b.dataset.i];lastBtn=b;lbImg.src=p.img;lbImg.alt=p.t;document.getElementById('lbTitle').textContent=p.t;lb.showModal();lb.querySelector('.lb-body').scrollTop=0});
 document.getElementById('lbClose').addEventListener('click',()=>lb.close());
-document.getElementById('lvGrid').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;const c=LV[b.dataset.lv];lastBtn=b;lbImg.src=c.img;lbImg.alt=c.n+' case study';document.getElementById('lbTitle').textContent=c.n+' · case study';lb.showModal();lb.querySelector('.lb-body').scrollTop=0});
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('close',()=>{if(lastBtn)lastBtn.focus()});
 
